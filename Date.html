@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    background:#fff;
+    width:90%;
+    max-width:450px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    position:relative;
+    min-height:350px;
+}
+
+h1{
+    color:#e91e63;
+    margin-bottom:20px;
+}
+
+p{
+    margin:20px 0;
+    color:#555;
+    font-size:18px;
+}
+
+.buttons{
+    position:relative;
+    width:100%;
+    height:120px;
+}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+    position:absolute;
+    left:25%;
+    top:40px;
+}
+
+#noBtn{
+    background:#f44336;
+    color:white;
+    position:absolute;
+    left:55%;
+    top:40px;
+    transition:.2s;
+}
+
+.optionBtn{
+    position:static;
+    margin:10px;
+}
+
+input[type="time"]{
+    padding:12px;
+    font-size:18px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    width:220px;
+    margin-top:20px;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="page1">
+<h1>❤️Hey Aya, been meaning to ask you, will you go on a date with me this Friday (31 July)? ❤️</h1>
+
+<div class="buttons">
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No 🙈</button>
+</div>
+</div>
+
+<div id="page2" class="hidden">
+<h1>Yay!! 🥹❤️</h1>
+
+<p>Would you prefer Lunch or Dinner?</p>
+
+<button class="optionBtn" onclick="chooseMeal('Lunch')">🍽️ Lunch</button>
+
+<button class="optionBtn" onclick="chooseMeal('Dinner')">🌙 Dinner</button>
+
+</div>
+
+<div id="page3" class="hidden">
+
+<h1>What time works for you? ⏰</h1>
+
+<input type="time" id="time">
+
+<br><br>
+
+<button class="optionBtn" onclick="finish()">Done ❤️</button>
+
+</div>
+
+<div id="page4" class="hidden">
+
+<h1>It's a date! ❤️</h1>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById("noBtn");
+const buttons=document.querySelector(".buttons");
+
+function moveButton(){
+
+const maxX=buttons.clientWidth-noBtn.offsetWidth;
+const maxY=buttons.clientHeight-noBtn.offsetHeight;
+
+const randomX=Math.random()*maxX;
+const randomY=Math.random()*maxY;
+
+noBtn.style.left=randomX+"px";
+noBtn.style.top=randomY+"px";
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",function(e){
+e.preventDefault();
+moveButton();
+});
+
+noBtn.addEventListener("click",moveButton);
+
+document.getElementById("yesBtn").addEventListener("click",function(){
+
+document.getElementById("page1").classList.add("hidden");
+
+document.getElementById("page2").classList.remove("hidden");
+
+});
+
+let meal="";
+
+function chooseMeal(choice){
+
+meal=choice;
+
+document.getElementById("page2").classList.add("hidden");
+
+document.getElementById("page3").classList.remove("hidden");
+
+}
+
+function finish(){
+
+const time=document.getElementById("time").value;
+
+if(time===""){
+alert("Please choose a time ❤️");
+return;
+}
+
+document.getElementById("page3").classList.add("hidden");
+
+document.getElementById("page4").classList.remove("hidden");
+
+document.getElementById("result").innerHTML=
+"🥳 Amazing!<br><br>Your <b>"+meal+
+"</b> date is officially set for <b>Friday, 31 July</b> at <b>"+time+
+"</b>.<br><br>I can't wait to see you ❤️";
+
+}
+
+</script>
+
+</body>
+</html>
